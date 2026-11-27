@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="hi-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BizGuard Voice | Your business security guard</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>🛡️ BizGuard Voice <small id="bizBadge"></small></h1>
+  <p id="tagline"></p>
+  <nav id="langs" aria-label="Language">
+    <button data-lang="hi">हिंदी</button>
+    <button data-lang="ta">தமிழ்</button>
+    <button data-lang="en">English</button>
+  </nav>
+</header>
+
+<main>
+  <section>
+    <h2 id="openTitle"></h2>
+    <div id="issues"></div>
+  </section>
+
+  <section class="row">
+    <button id="setupBtn"></button>
+    <button id="reportBtn"></button>
+    <span id="fixedCount"></span>
+  </section>
+
+  <section>
+    <h2 id="histTitle"></h2>
+    <ul id="history"></ul>
+  </section>
+
+  <details id="demo">
+    <summary>Demo panel (simulates what BizGuard detects)</summary>
+    <p class="note">In production these come from router, CCTV, WhatsApp and email checks. Here they are simulated so you can try the voice call.</p>
+    <div class="row">
+      <button data-event="cctv">📹 CCTV default password</button>
+      <button data-event="whatsapp">💬 WhatsApp on unknown device</button>
+      <button data-event="phishing">✉️ Fake GST email</button>
+      <button data-event="router">📶 Router default password</button>
+    </div>
+    <div class="row">
+      <button id="dropCall">Drop the call now</button>
+      <button id="resetBtn">Reset demo data</button>
+    </div>
+    <p class="note" id="micNote"></p>
+  </details>
+</main>
+
+<div id="incoming" class="overlay" hidden>
+  <div class="phone">
+    <p class="ring">📞</p>
+    <p id="incomingText"></p>
+    <div class="row">
+      <button id="answer" class="go">Answer</button>
+      <button id="decline">Later</button>
+    </div>
+  </div>
+</div>
+
+<div id="call" class="overlay" hidden>
+  <div class="phone wide">
+    <div class="calltop"><strong id="callTitle"></strong><span id="micState">🎙️</span></div>
+    <div id="stepbar"></div>
+    <div id="transcript" aria-live="polite"></div>
+    <div id="tapbar"></div>
+    <form id="typeForm">
+      <input id="typeBox" autocomplete="off" placeholder="Type a reply (never type a password here)">
+      <button type="submit">Send</button>
+    </form>
+    <button id="hangup" class="hang"></button>
+  </div>
+</div>
+
+<script src="i18n.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
