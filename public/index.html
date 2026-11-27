@@ -8,63 +8,90 @@
 </head>
 <body>
 <header>
-  <h1>🛡️ BizGuard Voice <small id="bizBadge"></small></h1>
-  <p id="tagline"></p>
-  <nav id="langs" aria-label="Language">
-    <button data-lang="hi">हिंदी</button>
-    <button data-lang="ta">தமிழ்</button>
-    <button data-lang="en">English</button>
-  </nav>
+  <div class="bar">
+    <div class="brand">
+      <svg class="logo" viewBox="0 0 64 72" aria-hidden="true"><path d="M32 4 6 14v20c0 17 11 29 26 34 15-5 26-17 26-34V14z" fill="#ffc94d"/><path d="M21 36l8 8 15-17" fill="none" stroke="#0b3b5c" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div>
+        <h1>BizGuard Voice <small id="bizBadge"></small></h1>
+        <p id="tagline"></p>
+      </div>
+    </div>
+    <nav id="langs" aria-label="Language">
+      <button data-lang="hi">हिंदी</button>
+      <button data-lang="ta">தமிழ்</button>
+      <button data-lang="en">English</button>
+    </nav>
+  </div>
 </header>
 
 <main>
-  <section>
-    <h2 id="openTitle"></h2>
-    <div id="issues"></div>
-  </section>
+  <div class="col">
+    <section id="hero" class="hero">
+      <div class="heroicon" id="heroIcon">🛡️</div>
+      <div class="herotext">
+        <p class="eyebrow" id="heroSub"></p>
+        <h2 id="heroTitle"></h2>
+      </div>
+      <div class="stats">
+        <div><b id="statOpen">0</b><span id="statOpenL"></span></div>
+        <div><b id="statFixed">0</b><span id="statFixedL"></span></div>
+      </div>
+    </section>
 
-  <section class="row">
-    <button id="setupBtn"></button>
-    <button id="reportBtn"></button>
-    <span id="fixedCount"></span>
-  </section>
+    <section>
+      <h3 id="openTitle"></h3>
+      <div id="issues"></div>
+    </section>
 
-  <section>
-    <h2 id="histTitle"></h2>
-    <ul id="history"></ul>
-  </section>
+    <section class="row actions">
+      <button id="setupBtn" class="ghost"></button>
+      <button id="reportBtn" class="ghost"></button>
+      <span id="fixedCount" hidden></span>
+    </section>
+  </div>
 
-  <details id="demo">
-    <summary>Demo panel (simulates what BizGuard detects)</summary>
-    <p class="note">In production these come from router, CCTV, WhatsApp and email checks. Here they are simulated so you can try the voice call.</p>
-    <div class="row">
-      <button data-event="cctv">📹 CCTV default password</button>
-      <button data-event="whatsapp">💬 WhatsApp on unknown device</button>
-      <button data-event="phishing">✉️ Fake GST email</button>
-      <button data-event="router">📶 Router default password</button>
-    </div>
-    <div class="row">
-      <button id="dropCall">Drop the call now</button>
-      <button id="resetBtn">Reset demo data</button>
-    </div>
-    <p class="note" id="micNote"></p>
-  </details>
+  <div class="col">
+    <section class="card">
+      <h3 id="histTitle"></h3>
+      <ul id="history"></ul>
+    </section>
+
+    <details id="demo" class="card sim">
+      <summary>Demo simulator (stands in for real detection)</summary>
+      <p class="note">In production these come from router, CCTV, WhatsApp and email checks. Here they are simulated so you can try the voice call.</p>
+      <div class="row">
+        <button data-event="cctv">📹 CCTV default password</button>
+        <button data-event="whatsapp">💬 WhatsApp on unknown device</button>
+        <button data-event="phishing">✉️ Fake GST email</button>
+        <button data-event="router">📶 Router default password</button>
+      </div>
+      <div class="row">
+        <button id="dropCall" class="ghost">Drop the call now</button>
+        <button id="resetBtn" class="ghost">Reset demo data</button>
+      </div>
+      <p class="note" id="micNote"></p>
+    </details>
+  </div>
 </main>
 
 <div id="incoming" class="overlay" hidden>
-  <div class="phone">
-    <p class="ring">📞</p>
-    <p id="incomingText"></p>
-    <div class="row">
-      <button id="answer" class="go">Answer</button>
-      <button id="decline">Later</button>
+  <div class="phone incall">
+    <div class="avatar"><i></i><i></i><svg viewBox="0 0 64 72" width="46" height="52"><path d="M32 4 6 14v20c0 17 11 29 26 34 15-5 26-17 26-34V14z" fill="#fff"/><path d="M21 36l8 8 15-17" fill="none" stroke="#0f9275" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <p class="who">BizGuard Voice</p>
+    <p id="incomingText" class="what"></p>
+    <div class="callbtns">
+      <button id="decline" class="round no" aria-label="Later">✕</button>
+      <button id="answer" class="round go" aria-label="Answer">📞</button>
     </div>
   </div>
 </div>
 
 <div id="call" class="overlay" hidden>
   <div class="phone wide">
-    <div class="calltop"><strong id="callTitle"></strong><span id="micState">🎙️</span></div>
+    <div class="calltop">
+      <div class="ctl"><span class="dot"></span><strong id="callTitle"></strong></div>
+      <span id="micState" class="mic">🎙️</span>
+    </div>
     <div id="stepbar"></div>
     <div id="transcript" aria-live="polite"></div>
     <div id="tapbar"></div>

@@ -49,6 +49,7 @@ const T = {
     // UI
     uiAnswer: 'उठाइए', uiDecline: 'बाद में', uiHangUp: 'कॉल काटें', uiCalling: 'पहरेदार कॉल कर रहा है',
     uiOpenIssues: 'खुली समस्याएँ', uiNoIssues: 'सब सुरक्षित है',
+    uiAtRisk: n => n + ' समस्या पर ध्यान चाहिए', uiSecStatus: 'सुरक्षा स्थिति',
     uiStartFix: 'ठीक करें', uiHistory: 'इतिहास', uiSetup: 'बिज़नेस सेटअप', uiTapInstead: 'बोल नहीं पा रहे? बटन दबाइए',
     uiRepeat: 'फिर से', uiSlower: 'धीरे', uiStuck: 'फँस गया', uiDone: 'हो गया',
     uiYes: 'हाँ', uiNo: 'नहीं', uiLater: 'बाद में', uiHow: 'कैसे करूँ?',
@@ -91,6 +92,7 @@ const T = {
     bye: 'நன்றி. உங்கள் BizGuard கவனித்துக்கொண்டிருக்கிறார்.',
     uiAnswer: 'எடுங்கள்', uiDecline: 'பிறகு', uiHangUp: 'அழைப்பை முடி', uiCalling: 'BizGuard அழைக்கிறார்',
     uiOpenIssues: 'திறந்த பிரச்சனைகள்', uiNoIssues: 'எல்லாம் பாதுகாப்பாக உள்ளது',
+    uiAtRisk: n => n + ' பிரச்சனைக்கு கவனம் தேவை', uiSecStatus: 'பாதுகாப்பு நிலை',
     uiStartFix: 'சரிசெய்', uiHistory: 'வரலாறு', uiSetup: 'தொழில் அமைப்பு', uiTapInstead: 'பேச முடியவில்லையா? பட்டனை அழுத்துங்கள்',
     uiRepeat: 'மீண்டும்', uiSlower: 'மெதுவாக', uiStuck: 'மாட்டிக்கொண்டேன்', uiDone: 'முடிந்தது',
     uiYes: 'ஆம்', uiNo: 'இல்லை', uiLater: 'பிறகு', uiHow: 'எப்படி?',
@@ -133,6 +135,7 @@ const T = {
     bye: 'Thank you. BizGuard is keeping watch.',
     uiAnswer: 'Answer', uiDecline: 'Later', uiHangUp: 'Hang up', uiCalling: 'BizGuard is calling',
     uiOpenIssues: 'Open issues', uiNoIssues: 'Everything is safe',
+    uiAtRisk: n => n + (n === 1 ? ' issue needs' : ' issues need') + ' attention', uiSecStatus: 'Security status',
     uiStartFix: 'Fix now', uiHistory: 'History', uiSetup: 'Business setup', uiTapInstead: "Can't speak? Tap a button",
     uiRepeat: 'Repeat', uiSlower: 'Slower', uiStuck: 'Stuck', uiDone: 'Done',
     uiYes: 'Yes', uiNo: 'No', uiLater: 'Later', uiHow: 'How do I?',

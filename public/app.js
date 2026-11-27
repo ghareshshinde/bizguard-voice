@@ -4,7 +4,8 @@
 
 const STORE_KEY = 'bizguard:v1';
 const ABORT = Symbol('abort');
-const FAST = location.search.includes('fast'); // test mode: skip real speech delays
+const FAST = location.search.includes('fast'); // test mode: no real speech, typed or tapped replies only
+const PACE = Number(new URLSearchParams(location.search).get('pace')) || 0; // demo recording: ms of pretend speech per character
 const LOW_CONFIDENCE = 0.6;
 const PROMPT_SILENCE_MS = 8000;
 const PAUSE_SILENCE_MS = 20000;
@@ -64,7 +65,7 @@ function speak(text) {
   addLine('guide', text);
   return new Promise((resolve, reject) => {
     const check = () => (call && call.aborted ? reject(ABORT) : resolve());
-    if (FAST || !('speechSynthesis' in window)) return setTimeout(check, FAST ? 20 : Math.max(1200, text.length * 70));
+    if (FAST || !('speechSynthesis' in window)) return setTimeout(check, FAST ? (PACE ? Math.max(1200, text.length * PACE) : 20) : Math.max(1200, text.length * 70));
     speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(text);
     u.lang = LANG_CODES[state.lang];
@@ -94,7 +95,7 @@ function hear(ms) {
     };
     tapResolver = finish;
     const timer = setTimeout(() => finish({ silence: true }), ms);
-    $('micState').textContent = SR && !FAST ? '🎙️' : '⌨️';
+    $('micState').textContent = SR && !FAST ? '🎙️' : 'Type or tap';
     if (!SR || FAST) return;
     try {
       rec = new SR();
@@ -300,7 +301,7 @@ async function endCallPaused(issue) {
   try { await speak(tr().paused); } catch (e) { /* already closing */ }
   closeSoon();
 }
-function closeSoon() { setTimeout(closeCall, FAST ? 50 : 1500); }
+function closeSoon() { setTimeout(closeCall, FAST && !PACE ? 50 : 1500); }
 
 // ---------- business setup by voice ----------
 async function runSetup() {
@@ -407,19 +408,20 @@ function renderHome() {
   list.innerHTML = '';
   if (!open.length) {
     const p = document.createElement('p');
-    p.className = 'safe'; p.textContent = '✅ ' + t.uiNoIssues;
+    p.className = 'safebox'; p.textContent = '✅ ' + t.uiNoIssues;
     list.appendChild(p);
   }
   open.forEach(issue => {
     const def = ISSUES[issue.type];
     const card = document.createElement('div');
     card.className = 'issue ' + def.severity + ' s-' + issue.status;
+    const ic = document.createElement('div'); ic.className = 'ic'; ic.textContent = def.icon;
     const h = document.createElement('div'); h.className = 'it';
-    h.textContent = def.icon + ' ' + pick(def.title);
+    h.textContent = pick(def.title);
     const st = document.createElement('span'); st.className = 'chip'; st.textContent = t.st[issue.status];
     const b = document.createElement('button'); b.textContent = t.uiStartFix;
     b.addEventListener('click', () => showIncoming(issue));
-    card.append(h, st, b);
+    card.append(ic, h, b, st);
     list.appendChild(card);
   });
 
@@ -432,6 +434,15 @@ function renderHome() {
   });
   const done = state.issues.filter(i => i.status === 'fixed');
   $('fixedCount').textContent = done.length ? '✔ ' + done.length : '';
+  // status hero
+  $('hero').classList.toggle('safe', !open.length);
+  $('heroIcon').textContent = open.length ? '⚠️' : '🛡️';
+  $('heroSub').textContent = t.uiSecStatus;
+  $('heroTitle').textContent = open.length ? t.uiAtRisk(open.length) : t.uiNoIssues;
+  $('statOpen').textContent = open.length;
+  $('statOpenL').textContent = t.uiOpenIssues;
+  $('statFixed').textContent = done.length;
+  $('statFixedL').textContent = t.st.fixed;
 }
 
 function init() {

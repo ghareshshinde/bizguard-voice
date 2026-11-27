@@ -37,6 +37,10 @@ Open http://localhost:8080 in Chrome (speech recognition needs Chrome or Edge). 
 - `public/app.js`: voice loop, intent matching, fix state machine, setup, Monday report, storage
 - `docker-compose.yml`: nginx serving `public`
 
+## How it was built
+
+Built with Claude. Every prompt was dictated with Wispr Flow, which cleaned up and refined the spoken prompt before it went to Claude.
+
 ## Honest limits of this prototype
 
 Detection is simulated through the Demo panel. The phone call is a browser call card, not a real phone call. Browser speech quality for Hindi and Tamil depends on the device's voices. Data is kept in the browser only.
